@@ -1,13 +1,7 @@
 # Button & Brush
 
-[![make.fun](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?ref=wtxbaxzn)
-[![rank](https://make.fun/badge/best-curling-game-20261228-2125/reid01-code/button-brush-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?ref=wtxbaxzn)
-[![reward](https://make.fun/badge/best-curling-game-20261228-2125/reid01-code/button-brush-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?ref=wtxbaxzn)
-
 A complete, original curling game that runs offline in a desktop browser
 from plain static files — no build step, no libraries, no network requests.
-Entry for the make.fun bounty
-[Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125?ref=wtxbaxzn).
 
 ## The game
 
@@ -52,7 +46,6 @@ in with its brush trail), `?demo=aim`, `?demo=end`, `?demo=title`.
 - `main.ts` — Node 22 entry program: copies `game/` and `screenshots/` to
   `MAKEFUN_OUTPUT_DIR` (default `/output`) and writes `dossier.json` with
   the vendored library.
-- `vendor/makefun-game.ts` — make.fun kit library, copied unchanged.
 
 ## Licence
 
