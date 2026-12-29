@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button &amp; Brush — a curling game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <aside id="panel">
+    <header>
+      <h1>Button <span class="amp">&amp;</span> Brush</h1>
+      <p class="tagline">Four ends. Sixteen stones each end. One very smug button.</p>
+    </header>
+
+    <section id="scoreboard" aria-label="Scoreboard">
+      <div class="sb-row sb-head">
+        <span>Team</span><span id="sb-ends-label">Ends 1–4</span><span>Total</span>
+      </div>
+      <div class="sb-row" id="sb-you">
+        <span class="team"><i class="dot dot-red"></i>You</span>
+        <span class="ends" id="ends-you">– – – –</span>
+        <span class="total" id="total-you">0</span>
+      </div>
+      <div class="sb-row" id="sb-rival">
+        <span class="team"><i class="dot dot-yellow"></i>Rival</span>
+        <span class="ends" id="ends-rival">– – – –</span>
+        <span class="total" id="total-rival">0</span>
+      </div>
+      <div class="sb-meta">
+        <span id="meta-end">End 1 of 4</span>
+        <span id="meta-hammer">Hammer: Rival</span>
+        <span id="meta-stones">Stones left — You 8 · Rival 8</span>
+      </div>
+    </section>
+
+    <section id="callout" aria-live="polite">
+      <p id="callout-text">Your stone. Aim with the mouse or ← →, hold Space to charge, release to slide.</p>
+    </section>
+
+    <section id="controls">
+      <label class="ctl-label" for="power">Weight (power)</label>
+      <div id="power-wrap"><div id="power-fill"></div><div id="power-tick"></div></div>
+      <div class="power-scale"><span>guard</span><span>draw</span><span>takeout</span></div>
+
+      <label class="ctl-label">Curl (handle)</label>
+      <div class="btn-row" role="group" aria-label="Curl direction">
+        <button id="curl-left" type="button">⟲ In-turn</button>
+        <button id="curl-none" type="button">Straight</button>
+        <button id="curl-right" type="button">Out-turn ⟳</button>
+      </div>
+
+      <div class="btn-row">
+        <button id="throw" type="button" class="primary">Slide the stone</button>
+        <button id="brush" type="button">Brush! (hold)</button>
+      </div>
+      <div class="btn-row">
+        <button id="new-match" type="button">New match</button>
+        <button id="sound" type="button" aria-pressed="true">Sound: on</button>
+      </div>
+    </section>
+
+    <section id="help">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Aim</b> — mouse over the sheet, or ← → / A D.</li>
+        <li><b>Weight</b> — hold <b>Space</b> (or drag on the sheet) and release; or set the bar and press <b>Slide</b>.</li>
+        <li><b>Curl</b> — Q / E picks the handle; the stone bends late, as it slows.</li>
+        <li><b>Brush</b> — while your stone slides, sweep the mouse just ahead of it (or hold <b>S</b>) to polish the ice: less friction, straighter line, longer run.</li>
+        <li>Closest stone to the button scores; every stone of that colour nearer than the rival's best counts. Blank ends keep the hammer.</li>
+      </ul>
+    </section>
+  </aside>
+
+  <section id="sheet-wrap">
+    <canvas id="sheet" width="760" height="880"></canvas>
+    <div id="banner" hidden>
+      <h2 id="banner-title">End complete</h2>
+      <p id="banner-text"></p>
+      <button id="banner-btn" type="button" class="primary">Next end</button>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
